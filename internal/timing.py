@@ -19,7 +19,7 @@ def _map_date(files: List[str]) -> Dict[str, List[str]]:
     
     return dst
 
-def sort_files(path: str, dirs=False) -> None:
+def sort_files(path: str, dirs: bool) -> None:
     files = _get_files_path(path=path, dirs=dirs)
     rule = _map_date(files=files)
     
@@ -33,3 +33,4 @@ def sort_files(path: str, dirs=False) -> None:
                 shutil.move(v, res)
             except Exception as e:
                 print(e)
+                

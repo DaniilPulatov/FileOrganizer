@@ -54,11 +54,9 @@ def _map_ext(rule: Dict[str, str], files: List[str]) -> Dict[str, List[str]]:
 def sort_files(path: str, dirs=False) -> None:
     rule = load_extensions()
     path=path.strip()
-    try:
-        _validate_path(path=path)
-    except Exception as e:
-        print(e)
-        return
+
+    _validate_path(path=path)
+
     
     files = _get_files_path(path=path, dirs=dirs)
     mappedFiles = _map_ext(rule=rule, files=files)
@@ -67,7 +65,6 @@ def sort_files(path: str, dirs=False) -> None:
     for k, val in mappedFiles.items():
         res = p/k
         pathlib.Path.mkdir(res, exist_ok=True)
-
         for f in val:
             try:
                 shutil.move(f, res)
