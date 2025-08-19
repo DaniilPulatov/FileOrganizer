@@ -1,6 +1,6 @@
 
-from internal.sorting import timing
-from internal.sorting import extensions as ext
+from internal import timing
+from internal import extensions as ext
 
 import argparse
 
