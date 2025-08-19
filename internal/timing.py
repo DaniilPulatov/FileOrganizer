@@ -6,6 +6,7 @@ from typing import List, Dict
 from datetime import datetime
 
 from .utils import _validate_path, _get_files_path
+
 def _map_date(files: List[str]) -> Dict[str, List[str]]:
     dst: Dict[str, List[str]] = dict()
     for f in files:
@@ -20,6 +21,7 @@ def _map_date(files: List[str]) -> Dict[str, List[str]]:
     return dst
 
 def sort_files(path: str, dirs: bool) -> None:
+    _validate_path(path=path)
     files = _get_files_path(path=path, dirs=dirs)
     rule = _map_date(files=files)
     
